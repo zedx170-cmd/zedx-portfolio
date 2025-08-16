@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>ZED'X | Web Developer Portfolio</title>
+  <meta charset="UTF-8">
+  <meta name="description" content="ZED'X - Web Developer Portfolio">
+  <meta name="keywords" content="web developer, portfolio, projects, contact">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Favicon -->
+  <link href="favicon.ico" rel="shortcut icon" type="image/x-icon">
+  <!-- Google Fonts: Poppins -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Font Awesome 6.4.0 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- AOS CSS (optional) -->
+  <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="hagen/without_wrapper/css/main.css">
+  <link rel="stylesheet" href="css/inline_styles.css">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body {
+      font-family: 'Poppins', Arial, sans-serif;
+      background: #181c23;
+      color: #f5f6fa;
+      margin: 0;
+      padding: 0;
+      transition: background 0.3s, color 0.3s;
+    }
+    .navbar-custom {
+      transition: background 0.3s;
+      background: rgba(24,28,35,0.7);
+      backdrop-filter: blur(6px);
+    }
+    .navbar-custom.scrolled {
+      background: #181c23;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    }
+    .navbar-brand img {
+      height: 40px;
+      border-radius: 8px;
+      margin-right: 10px;
+      background: #000000;
+      padding: 2px;
+    }
+    .nav-link.active, .nav-link:focus {
+      color: #00e6a8 !important;
+      font-weight: 600;
+    }
+    .navbar-nav {
+      gap: 0.5rem;
+    }
+    .theme-toggle {
+      background: none;
+      border: none;
+      color: #00e6a8;
+      font-size: 1.2rem;
+      margin-left: 1rem;
+      cursor: pointer;
+    }
+    .hero-section {
+      min-height: 90vh;
+      display: flex;
+      align-items: center;
+      background: linear-gradient(135deg, #232526 0%, #414345 100%);
+      padding-top: 80px;
+      padding-bottom: 40px;
+    }
+    .hero-content h1 {
+      font-size: 2.8rem;
+      font-weight: 700;
+      color: #fff;
+    }
+    .hero-content h2 {
+      font-size: 1.5rem;
+      font-weight: 400;
+      color: #00e6a8;
+      margin-bottom: 1rem;
+    }
+    .hero-content .typed-cursor {
+      color: #00e6a8;
+      font-weight: bold;
+    }
+    .hero-btn {
+      margin-top: 2rem;
+      padding: 0.75rem 2rem;
+      font-size: 1.1rem;
+      border-radius: 30px;
+      background: #00e6a8;
+      color: #181c23;
+      border: none;
+      transition: background 0.2s;
+      font-weight: 600;
+      box-shadow: 0 2px 8px rgba(0,230,168,0.08);
+    }
+    .hero-btn:hover {
+      background: #00b98b;
+      color: #fff;
+    }
+    @media (max-width: 991px) {
+      .hero-section {
+        flex-direction: column;
+        text-align: center;
+        padding-top: 100px;
+      }
+      .hero-content h1 {
+        font-size: 2rem;
+      }
+    }
+    .spacer-30 { height: 30px; }
+    .spacer-45 { height: 45px; }
+    .spacer-60 { height: 60px; }
+    header#fixed, .page-cover > .container > .page-wrapper > header { display: none !important; }
+    /* Resume section */
+    #resume {
+      background: #232526;
+      color: #fff;
+      padding: 60px 0 40px 0;
+    }
+    #resume h2 {
+      text-align: center;
+      margin-bottom: 2rem;
+      font-weight: 700;
+      color: #00e6a8;
+    }
+    .resume-cards {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 2rem;
+    }
+    .resume-card {
+      background: #22242a;
+      border-radius: 16px;
+      padding: 2rem 1.5rem;
+      min-width: 180px;
+      max-width: 220px;
+      flex: 1 1 180px;
+      text-align: center;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+      margin-bottom: 1.5rem;
+      transition: transform 0.2s;
+    }
+    .resume-card:hover {
+      transform: translateY(-6px) scale(1.03);
+      box-shadow: 0 6px 24px rgba(0,230,168,0.10);
+    }
+    .resume-card i {
+      color: #00e6a8;
+      font-size: 2.2rem;
+      margin-bottom: 0.7rem;
+    }
+    .resume-card span {
+      display: block;
+      font-size: 1.1rem;
+      font-weight: 500;
+      margin-top: 0.5rem;
+    }
+    /* Footer */
+    footer {
+      background: #181c23;
+      color: #f5f6fa;
+      padding: 2rem 0 1rem 0;
+      text-align: center;
+    }
+    footer img {
+      height: 48px;
+      border-radius: 8px;
+      background: #000000;
+      padding: 2px;
+      margin-bottom: 0.5rem;
+    }
+    footer .footer-social {
+      margin: 1rem 0 0.5rem 0;
+    }
+    footer .footer-social a {
+      color: #00e6a8;
+      margin: 0 0.7rem;
+      font-size: 1.4rem;
+      transition: color 0.2s;
+      display: inline-block;
+    }
+    footer .footer-social a:hover {
+      color: #fff;
+    }
+    /* Dark/Light theme toggle */
+    body.light-mode {
+      background: #f5f6fa;
+      color: #181c23;
+    }
+    body.light-mode .navbar-custom,
+    body.light-mode .navbar-custom.scrolled {
+      background: #fff !important;
+      color: #181c23;
+    }
+    body.light-mode .hero-section {
+      background: linear-gradient(135deg, #f5f6fa 0%, #e8eaf6 100%);
+      color: #181c23;
+    }
+    body.light-mode .hero-content h1,
+    body.light-mode .hero-content h2 {
+      color: #181c23;
+    }
+    body.light-mode .resume-card {
+      background: #fff;
+      color: #181c23;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    }
+    body.light-mode footer {
+      background: #fff;
+      color: #181c23;
+    }
+    body.light-mode .footer-social a {
+      color: #181c23;
+    }
+  </style>
+</head>
+<body class="scroll-animation-on dark-version without-wrapper">
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark fixed-top navbar-custom">
+  <div class="container">
+    <a class="navbar-brand d-flex align-items-center" href="index.html">
+      <img src="ZED'X.png" alt="ZED'X Logo">
+      <span class="fw-bold">ZED'X</span>
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+      aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse justify-content-end align-items-center" id="navbarNav">
+      <ul class="navbar-nav mb-2 mb-lg-0">
+        <li class="nav-item"><a class="nav-link active" href="index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+        <li class="nav-item"><a class="nav-link" href="projects.html">Projects</a></li>
+        <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Hero Section -->
+<section class="hero-section" id="hero">
+  <div class="container">
+    <div class="row align-items-center">
+      <div class="col-md-4 text-center mb-4 mb-md-0" data-aos="fade-right">
+        <img src="ZED'X.png" alt="HIA Solutions" class="img-fluid rounded shadow" style="width:180px; background:#00000000; padding:10px;">
+        <div class="spacer-30"></div>
+        <!-- <div class="d-flex justify-content-center gap-3">
+          <a href="https://github.com" class="text-light fs-4" target="_blank"><i class="fab fa-github"></i></a>
+          <a href="https://linkedin.com" class="text-light fs-4" target="_blank"><i class="fab fa-linkedin"></i></a>
+          <a href="https://twitter.com" class="text-light fs-4" target="_blank"><i class="fab fa-twitter"></i></a>
+        </div> -->
+      </div>
+      <div class="col-md-8 hero-content" data-aos="fade-left">
+        <h2>Hello, we are</h2>
+        <h1>ZED'X</h1>
+        <h2>
+          <span id="typed-title"></span>
+        </h2>
+        <p class="mt-3">
+          We are a passionate team specializing in building interactive, modern, and responsive web applications. We love turning ideas into reality using the latest technologies and best practices.
+        </p>
+        <a href="projects.html" class="btn hero-btn mt-4">View Projects</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Testimonials Section (Redesigned) -->
+<section id="testimonials" class="py-5" style="background:rgba(34,36,42,0.85);">
+  <div class="container">
+    <h2 class="text-center mb-5 fw-bold">What The People Are Saying</h2>
+    <p class="text-center text-muted mb-5" style="font-size:1rem;">Photos hidden at clients’ request.</p>
+    <div class="row justify-content-center">
+      <div class="col-md-6 col-lg-4 mb-4" data-aos="fade-up">
+        <div class="card p-4 text-center shadow-sm h-100 border-0" style="border-radius:1.25rem; background:rgba(24,28,35,0.95);">
+          <div class="mb-3">
+            <!-- Initials in a circle as placeholder -->
+            <div style="width:64px;height:64px;line-height:64px;border-radius:50%;background:#232526;color:#fff;font-size:2rem;margin:0 auto 0.5rem auto;font-weight:600;">
+              JM
+            </div>
+          </div>
+          <h5 class="mb-1">Jessica Miller</h5>
+          <p class="text-muted small mb-2">CEO, Designify</p>
+          <p class="mb-3">"ZED'X exceeded expectations. Truly professional and creative."</p>
+          <div>
+            <i class="fas fa-star text-warning"></i>
+            <i class="fas fa-star text-warning"></i>
+            <i class="fas fa-star text-warning"></i>
+            <i class="fas fa-star text-warning"></i>
+            <i class="fas fa-star-half-alt text-warning"></i>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4 mb-4" data-aos="fade-up" data-aos-delay="100">
+        <div class="card p-4 text-center shadow-sm h-100 border-0" style="border-radius:1.25rem; background:rgba(24,28,35,0.95);">
+          <div class="mb-3">
+            <div style="width:64px;height:64px;line-height:64px;border-radius:50%;background:#232526;color:#fff;font-size:2rem;margin:0 auto 0.5rem auto;font-weight:600;">
+              MT
+            </div>
+          </div>
+          <h5 class="mb-1">Michael Thompson</h5>
+          <p class="text-muted small mb-2">CTO, Webify</p>
+          <p class="mb-3">"Their team delivered our project on time with amazing quality. Highly recommended!"</p>
+          <div>
+            <i class="fas fa-star text-warning"></i>
+            <i class="fas fa-star text-warning"></i>
+            <i class="fas fa-star text-warning"></i>
+            <i class="fas fa-star text-warning"></i>
+            <i class="fas fa-star text-warning"></i>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4 mb-4" data-aos="fade-up" data-aos-delay="200">
+        <div class="card p-4 text-center shadow-sm h-100 border-0" style="border-radius:1.25rem; background:rgba(24,28,35,0.95);">
+          <div class="mb-3">
+            <div style="width:64px;height:64px;line-height:64px;border-radius:50%;background:#232526;color:#fff;font-size:2rem;margin:0 auto 0.5rem auto;font-weight:600;">
+              ER
+            </div>
+          </div>
+          <h5 class="mb-1">Emily Rodriguez</h5>
+          <p class="text-muted small mb-2">Founder, StartUpX</p>
+          <p class="mb-3">"Great communication and support throughout the process. Will work with them again!"</p>
+          <div>
+            <i class="fas fa-star text-warning"></i>
+            <i class="fas fa-star text-warning"></i>
+            <i class="fas fa-star text-warning"></i>
+            <i class="fas fa-star text-warning"></i>
+            <i class="far fa-star text-warning"></i>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<style>
+  #testimonials .card {
+    min-height: 370px;
+  }
+  #testimonials .fa-user-circle,
+  #testimonials .testimonial-initials {
+    display: block;
+    margin: 0 auto;
+  }
+  @media (max-width: 767px) {
+    #testimonials .row > div {
+      max-width: 100%;
+      flex: 0 0 100%;
+    }
+    #testimonials .card {
+      min-height: 0;
+    }
+  }
+</style>
+
+<!-- clients -->
+<div class="client-slider ">
+  <div class="bx-wrapper" style="max-width: 100%;"><div class="bx-viewport" style="width: 100%; overflow: hidden; position: relative; height: 118.052px;"><ul class="bxslider" style="width: 7215%; position: relative; transition-duration: 30s; transform: translate3d(-1750px, 0px, 0px); transition-timing-function: linear;">
+    <li style="float: left; list-style: none; position: relative; width: 663.792px;"><img src="hagen/without_wrapper/images/clients/client_1d.png" alt=""></li>
+    <li style="float: left; list-style: none; position: relative; width: 663.792px;"><img src="hagen/without_wrapper/images/clients/client_2d.png" alt=""></li>
+    <li style="float: left; list-style: none; position: relative; width: 663.792px;"><img src="hagen/without_wrapper/images/clients/client_3d.png" alt=""></li>
+    <li style="float: left; list-style: none; position: relative; width: 663.792px;"><img src="hagen/without_wrapper/images/clients/client_4d.png" alt=""></li>
+    <li style="float: left; list-style: none; position: relative; width: 663.792px;"><img src="hagen/without_wrapper/images/clients/client_5d.png" alt=""></li>
+    <li style="float: left; list-style: none; position: relative; width: 663.792px;"><img src="hagen/without_wrapper/images/clients/client_6d.png" alt=""></li>
+    <li style="float: left; list-style: none; position: relative; width: 663.792px;"><img src="hagen/without_wrapper/images/clients/client_7d.png" alt=""></li>
+  <li style="float: left; list-style: none; position: relative; width: 663.792px;" class="bx-clone"><img src="hagen/without_wrapper/images/clients/client_1d.png" alt=""></li><li style="float: left; list-style: none; position: relative; width: 663.792px;" class="bx-clone"><img src="hagen/without_wrapper/images/clients/client_2d.png" alt=""></li><li style="float: left; list-style: none; position: relative; width: 663.792px;" class="bx-clone"><img src="hagen/without_wrapper/images/clients/client_3d.png" alt=""></li><li style="float: left; list-style: none; position: relative; width: 663.792px;" class="bx-clone"><img src="hagen/without_wrapper/images/clients/client_4d.png" alt=""></li><li style="float: left; list-style: none; position: relative; width: 663.792px;" class="bx-clone"><img src="hagen/without_wrapper/images/clients/client_5d.png" alt=""></li><li style="float: left; list-style: none; position: relative; width: 663.792px;" class="bx-clone"><img src="hagen/without_wrapper/images/clients/client_6d.png" alt=""></li><li style="float: left; list-style: none; position: relative; width: 663.792px;" class="bx-clone"><img src="hagen/without_wrapper/images/clients/client_7d.png" alt=""></li></ul></div></div>
+</div>
+
+<!-- Resume Section -->
+<section id="resume" class="container-fluid">
+  <h2>Skills & Services</h2>
+  <div class="resume-cards row justify-content-center">
+    <div class="resume-card col-12 col-sm-6 col-md-4 col-lg-3">
+      <i class="fas fa-code"></i>
+      <span>Web Development</span>
+    </div>
+    <div class="resume-card col-12 col-sm-6 col-md-4 col-lg-3">
+      <i class="fas fa-paint-brush"></i>
+      <span>UX/UI Design</span>
+    </div>
+    <div class="resume-card col-12 col-sm-6 col-md-4 col-lg-3">
+      <i class="fas fa-laptop-code"></i>
+      <span>Web App Development</span>
+    </div>
+    <div class="resume-card col-12 col-sm-6 col-md-4 col-lg-3">
+      <i class="fas fa-cube"></i>
+      <span>3D Animation</span>
+    </div>
+    <div class="resume-card col-12 col-sm-6 col-md-4 col-lg-3">
+      <i class="fas fa-rocket"></i>
+      <span>Website Optimization</span>
+    </div>
+    <div class="resume-card col-12 col-sm-6 col-md-4 col-lg-3">
+      <i class="fas fa-search"></i>
+      <span>SEO Services</span>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <img src="ZED'X.png" alt="ZED'X Logo">
+  <!-- <div class="footer-social">
+    <a href="https://facebook.com" target="_blank"><i class="fab fa-facebook-f"></i></a>
+    <a href="https://instagram.com" target="_blank"><i class="fab fa-instagram"></i></a>
+    <a href="https://twitter.com" target="_blank"><i class="fab fa-twitter"></i></a>
+  </div> -->
+  <p class="mt-2 mb-1">© 2025 ZED'X. All rights reserved.</p>
+</footer>
+
+<!-- Scripts -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12"></script>
+<script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+<script>
+  // Navbar scroll effect
+  window.addEventListener('scroll', function() {
+    const nav = document.querySelector('.navbar-custom');
+    if(window.scrollY > 50) {
+      nav.classList.add('scrolled');
+    } else {
+      nav.classList.remove('scrolled');
+    }
+  });
+  // Typed.js effect
+  new Typed('#typed-title', {
+    strings: ['Web Development.', 'Frontend Specialists.', 'UI/UX Enthusiasts.'],
+    typeSpeed: 60,
+    backSpeed: 30,
+    backDelay: 1500,
+    loop: true,
+    showCursor: true
+  });
+  // AOS init
+  AOS.init({
+    duration: 800,
+    once: true
+  });
+  // Highlight active nav link
+  document.querySelectorAll('.nav-link').forEach(link => {
+    if (window.location.pathname.endsWith(link.getAttribute('href'))) {
+      link.classList.add('active');
+    }
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,74 @@
+/* --- DARK MODE (default) --- */
+body {
+  background: #181c23;
+  color: #f5f6fa;
+  transition: background 0.3s, color 0.3s;
+}
+.navbar-custom,
+footer {
+  background: #181c23 !important;
+  color: #f5f6fa;
+}
+.card,
+#testimonials .card,
+.resume-card {
+  background: rgba(34,36,42,0.85);
+  color: #f5f6fa;
+  border: none;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+}
+a, .nav-link, .footer-social a {
+  color: #00e6a8;
+  transition: color 0.2s;
+}
+a:hover, .nav-link:hover, .footer-social a:hover {
+  color: #fff;
+}
+.hero-section {
+  background: linear-gradient(135deg, #232526 0%, #414345 100%);
+}
+.theme-toggle {
+  display: none; /* Hide theme toggle button if any left */
+}
+::-webkit-scrollbar-thumb {
+  background: #232526;
+}
+  cursor: pointer;
+}
+::-webkit-scrollbar-thumb {
+  background: #232526;
+}
+
+/* --- LIGHT MODE --- */
+body.light-mode {
+  background: #f5f6fa;
+  color: #181c23;
+}
+body.light-mode .navbar-custom,
+body.light-mode footer {
+  background: #fff !important;
+  color: #181c23;
+}
+body.light-mode .card,
+body.light-mode #testimonials .card,
+body.light-mode .resume-card {
+  background: #fff;
+  color: #181c23;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+}
+body.light-mode a,
+body.light-mode .nav-link,
+body.light-mode .footer-social a {
+  color: #181c23;
+}
+body.light-mode a:hover,
+body.light-mode .nav-link:hover,
+body.light-mode .footer-social a:hover {
+  color: #00e6a8;
+}
+body.light-mode .hero-section {
+  background: linear-gradient(135deg, #f5f6fa 0%, #e8eaf6 100%);
+}
+body.light-mode .theme-toggle {
+  color: #181c23;
+}

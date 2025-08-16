@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projects Showcase | HIA Solutions Portfolio</title>
+    <!-- Google Fonts: Poppins -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome 6.4.0 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Lightbox2 CSS (for image popup) -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/lightbox2/2.11.4/css/lightbox.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+      <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+    <style>
+        body {
+            font-family: 'Poppins', Arial, sans-serif;
+            background: #181c23;
+            color: #f5f6fa;
+            margin: 0;
+            padding: 0;
+        }
+        .showcase-header {
+            background: linear-gradient(135deg, #232526 0%, #414345 100%);
+            padding: 70px 0 40px 0;
+            text-align: center;
+        }
+        .showcase-header h1 {
+            color: #00e6a8;
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+        .showcase-header p {
+            color: #bfc9d1;
+            font-size: 1.2rem;
+            margin-bottom: 0;
+        }
+        .project-section {
+            margin: 40px auto;
+            max-width: 1100px;
+            padding: 0 1rem;
+        }
+        .project-card {
+            background: rgba(34,36,42,0.85);
+            border-radius: 1.25rem;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+            padding: 2rem 1.5rem;
+            margin-bottom: 2.5rem;
+            transition: transform 0.18s, box-shadow 0.18s;
+        }
+        .project-card:hover {
+            transform: translateY(-6px) scale(1.03);
+            box-shadow: 0 8px 32px rgba(0,230,168,0.10);
+        }
+        .project-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #00e6a8;
+            margin-bottom: 0.5rem;
+        }
+        .project-desc {
+            font-size: 1.05rem;
+            color: #bfc9d1;
+            margin-bottom: 1.2rem;
+        }
+        .screenshots-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 1.2rem;
+        }
+        .screenshot-thumb {
+            border-radius: 0.7rem;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,230,168,0.08);
+            cursor: pointer;
+            transition: transform 0.18s, box-shadow 0.18s;
+            background: #232526;
+            display: block;
+        }
+        .screenshot-thumb img {
+            width: 100%;
+            height: 140px;
+            object-fit: cover;
+            display: block;
+            transition: filter 0.2s;
+        }
+        .screenshot-thumb:hover {
+            transform: scale(1.04);
+            box-shadow: 0 8px 32px rgba(0,230,168,0.10);
+        }
+        .screenshot-thumb:hover img {
+            filter: brightness(1.1);
+        }
+        @media (max-width: 767px) {
+            .project-card {
+                padding: 1.2rem 0.7rem;
+            }
+            .screenshots-grid {
+                grid-template-columns: 1fr;
+            }
+            .screenshot-thumb img {
+                height: 180px;
+            }
+        }
+        /* Lightbox overlay custom color */
+        .lightboxOverlay {
+            background: rgba(24,28,35,0.98) !important;
+        }
+        footer {
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem 0 1rem 0;
+            background: #181c23;
+            color: #f5f6fa;
+        }
+        .footer-social a:hover {
+            color: #fff !important;
+        }
+        @media (max-width: 576px) {
+            footer img {
+                max-width: 90px !important;
+                padding: 4px !important;
+            }
+        }
+    </style>
+    <style>
+    body {
+      font-family: 'Poppins', Arial, sans-serif;
+      background: #181c23;
+      color: #f5f6fa;
+      margin: 0;
+      padding: 0;
+      transition: background 0.3s, color 0.3s;
+    }
+    .navbar-custom {
+      transition: background 0.3s;
+      background: rgba(24,28,35,0.7);
+      backdrop-filter: blur(6px);
+    }
+    .navbar-custom.scrolled {
+      background: #181c23;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    }
+    .navbar-brand img {
+      height: 40px;
+      border-radius: 8px;
+      margin-right: 10px;
+      background: #000000;
+      padding: 2px;
+    }
+    .nav-link.active, .nav-link:focus {
+      color: #00e6a8 !important;
+      font-weight: 600;
+    }
+    .navbar-nav {
+      gap: 0.5rem;
+    }
+    .theme-toggle {
+      background: none;
+      border: none;
+      color: #00e6a8;
+      font-size: 1.2rem;
+      margin-left: 1rem;
+      cursor: pointer;
+    }
+    .hero-section {
+      min-height: 90vh;
+      display: flex;
+      align-items: center;
+      background: linear-gradient(135deg, #232526 0%, #414345 100%);
+      padding-top: 80px;
+      padding-bottom: 40px;
+    }
+    .hero-content h1 {
+      font-size: 2.8rem;
+      font-weight: 700;
+      color: #fff;
+    }
+    .hero-content h2 {
+      font-size: 1.5rem;
+      font-weight: 400;
+      color: #00e6a8;
+      margin-bottom: 1rem;
+    }
+    .hero-content .typed-cursor {
+      color: #00e6a8;
+      font-weight: bold;
+    }
+    .hero-btn {
+      margin-top: 2rem;
+      padding: 0.75rem 2rem;
+      font-size: 1.1rem;
+      border-radius: 30px;
+      background: #00e6a8;
+      color: #181c23;
+      border: none;
+      transition: background 0.2s;
+      font-weight: 600;
+      box-shadow: 0 2px 8px rgba(0,230,168,0.08);
+    }
+    .hero-btn:hover {
+      background: #00b98b;
+      color: #fff;
+    }
+    @media (max-width: 991px) {
+      .hero-section {
+        flex-direction: column;
+        text-align: center;
+        padding-top: 100px;
+      }
+      .hero-content h1 {
+        font-size: 2rem;
+      }
+    }
+    .spacer-30 { height: 30px; }
+    .spacer-45 { height: 45px; }
+    .spacer-60 { height: 60px; }
+    header#fixed, .page-cover > .container > .page-wrapper > header { display: none !important; }
+    /* Resume section */
+    #resume {
+      background: #232526;
+      color: #fff;
+      padding: 60px 0 40px 0;
+    }
+    #resume h2 {
+      text-align: center;
+      margin-bottom: 2rem;
+      font-weight: 700;
+      color: #00e6a8;
+    }
+    .resume-cards {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 2rem;
+    }
+    .resume-card {
+      background: #22242a;
+      border-radius: 16px;
+      padding: 2rem 1.5rem;
+      min-width: 180px;
+      max-width: 220px;
+      flex: 1 1 180px;
+      text-align: center;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+      margin-bottom: 1.5rem;
+      transition: transform 0.2s;
+    }
+    .resume-card:hover {
+      transform: translateY(-6px) scale(1.03);
+      box-shadow: 0 6px 24px rgba(0,230,168,0.10);
+    }
+    .resume-card i {
+      color: #00e6a8;
+      font-size: 2.2rem;
+      margin-bottom: 0.7rem;
+    }
+    .resume-card span {
+      display: block;
+      font-size: 1.1rem;
+      font-weight: 500;
+      margin-top: 0.5rem;
+    }
+    /* Footer */
+    footer {
+      background: #181c23;
+      color: #f5f6fa;
+      padding: 2rem 0 1rem 0;
+      text-align: center;
+    }
+    footer img {
+      height: 48px;
+      border-radius: 8px;
+      background: #000000;
+      padding: 2px;
+      margin-bottom: 0.5rem;
+    }
+    footer .footer-social {
+      margin: 1rem 0 0.5rem 0;
+    }
+    footer .footer-social a {
+      color: #00e6a8;
+      margin: 0 0.7rem;
+      font-size: 1.4rem;
+      transition: color 0.2s;
+      display: inline-block;
+    }
+    footer .footer-social a:hover {
+      color: #fff;
+    }
+    /* Dark/Light theme toggle */
+    body.light-mode {
+      background: #f5f6fa;
+      color: #181c23;
+    }
+    body.light-mode .navbar-custom,
+    body.light-mode .navbar-custom.scrolled {
+      background: #fff !important;
+      color: #181c23;
+    }
+    body.light-mode .hero-section {
+      background: linear-gradient(135deg, #f5f6fa 0%, #e8eaf6 100%);
+      color: #181c23;
+    }
+    body.light-mode .hero-content h1,
+    body.light-mode .hero-content h2 {
+      color: #181c23;
+    }
+    body.light-mode .resume-card {
+      background: #fff;
+      color: #181c23;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    }
+    body.light-mode footer {
+      background: #fff;
+      color: #181c23;
+    }
+    body.light-mode .footer-social a {
+      color: #181c23;
+    }
+  </style>
+</head>
+<body>
+    <!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark fixed-top navbar-custom">
+  <div class="container">
+    <a class="navbar-brand d-flex align-items-center" href="index.html">
+      <img src="ZED'X.png" alt="ZED'X Logo">
+      <span class="fw-bold">ZED'X</span>
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+      aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse justify-content-end align-items-center" id="navbarNav">
+      <ul class="navbar-nav mb-2 mb-lg-0">
+        <li class="nav-item"><a class="nav-link active" href="index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+        <li class="nav-item"><a class="nav-link" href="projects.html">Projects</a></li>
+        <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+    <!-- Header -->
+    <header class="showcase-header">
+        <h1>Projects Showcase</h1>
+        <p>Browse screenshots of our completed projects by niche</p>
+    </header>
+
+    <!-- E-commerce Website Section -->
+    <section class="project-section" id="ecommerce">
+        <div class="project-card">
+            <div class="project-title"><i class="fas fa-shopping-cart me-2"></i>E-commerce Website</div>
+            <div class="project-desc">
+                A modern online store featuring product listings, cart, checkout, and user account management. Built for scalability and seamless shopping experience.
+            </div>
+            <div class="screenshots-grid">
+                <a href="CLOTHING.png" data-lightbox="ecommerce" data-title="Cart Page" class="screenshot-thumb">
+                    <img src="CLOTHING.png" alt="E-commerce Cart Page">
+                </a>
+                <a href="PRODUCTS.png" data-lightbox="ecommerce" data-title="Product Page" class="screenshot-thumb">
+                    <img src="PRODUCTS.png" alt="E-commerce Product Page">
+                </a>
+                <a href="CHECKOUT.png" data-lightbox="ecommerce" data-title="Checkout Page" class="screenshot-thumb">
+                    <img src="CHECKOUT.png" alt="E-commerce Checkout Page">
+                </a>
+                <!-- Add more screenshots as needed -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Pharmacy Website Section -->
+    <section class="project-section" id="pharmacy">
+        <div class="project-card">
+            <div class="project-title"><i class="fas fa-prescription-bottle-alt me-2"></i>Pharmacy Website</div>
+            <div class="project-desc">
+                A full-featured pharmacy platform with prescription management, product catalog, and secure online ordering. Designed for accessibility and compliance.
+            </div>
+            <div class="screenshots-grid">
+                <a href="PHARMACY.png" data-lightbox="pharmacy" data-title="Home Page" class="screenshot-thumb">
+                    <img src="PHARMACY.png" alt="Pharmacy Home Page">
+                </a>
+                <a href="PHARMACY PRODUCTS.png" data-lightbox="pharmacy" data-title="Products Page" class="screenshot-thumb">
+                    <img src="PHARMACY PRODUCTS.png" alt="Pharmacy Products Page">
+                </a>
+                <a href="PP.png" data-lightbox="pharmacy" data-title="Prescription Page" class="screenshot-thumb">
+                    <img src="PP.png" alt="Pharmacy Prescription Page">
+                </a>
+                <!-- Add more screenshots as needed -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Gym Website Section -->
+    <section class="project-section" id="gym">
+        <div class="project-card">
+            <div class="project-title"><i class="fas fa-dumbbell me-2"></i>Gym Website</div>
+            <div class="project-desc">
+                A dynamic gym website with landing page, membership forms, class schedules, and trainer profiles. Optimized for mobile and easy navigation.
+            </div>
+            <div class="screenshots-grid">
+                <a href="GYM HOME.png" data-lightbox="gym" data-title="Landing Page" class="screenshot-thumb">
+                    <img src="GYM HOME.png" alt="Gym Landing Page">
+                </a>
+                <a href="GYM MEMBERSHIP.png" data-lightbox="gym" data-title="Membership Form" class="screenshot-thumb">
+                    <img src="GYM MEMBERSHIP.png" alt="Gym Membership Form">
+                </a>
+                <a href="GYM GALLERY.png" data-lightbox="gym" data-title="Class Schedule" class="screenshot-thumb">
+                    <img src="GYM GALLERY.png" alt="Gym Class Schedule">
+                </a>
+                <!-- Add more screenshots as needed -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Retail Software Website -->
+
+    <section class="project-section" id="gym">
+        <div class="project-card">
+            <div class="project-title"><i class="bi bi-bag-check me-2"></i>Retail Software Website</div>
+            <div class="project-desc">
+                A dynamic retail software website with product inventory management, sales tracking, customer database, and billing system. Designed for speed, scalability, and user-friendly navigation, making business operations seamless and efficient.
+            </div>
+            <div class="screenshots-grid">
+                <a href="pos.png" data-lightbox="gym" data-title="Landing Page" class="screenshot-thumb">
+                    <img src="pos.png" alt="Gym Landing Page">
+                </a>
+                <a href="pos pricing.png" data-lightbox="gym" data-title="Membership Form" class="screenshot-thumb">
+                    <img src="pos pricing.png" alt="Gym Membership Form">
+                </a>
+                <a href="pos1.png" data-lightbox="gym" data-title="Class Schedule" class="screenshot-thumb">
+                    <img src="pos1.png" alt="Gym Class Schedule">
+                </a>
+                <!-- Add more screenshots as needed -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Gadgets Website -->
+
+    <section class="project-section" id="gym">
+        <div class="project-card">
+            <div class="project-title"><i class="bi bi-phone me-2"></i>Health Gadgets Website</div>
+            <div class="project-desc">
+                A modern health gadgets website with the latest wellness and fitness devices, detailed specifications, customer reviews, and secure checkout. Optimized for fast browsing, mobile responsiveness, and an engaging shopping experience.
+            <div class="screenshots-grid">
+                <a href="gadgets.png" data-lightbox="gym" data-title="Landing Page" class="screenshot-thumb">
+                    <img src="gadgets.png" alt="Gym Landing Page">
+                </a>
+                <a href="gadgets1.png" data-lightbox="gym" data-title="Membership Form" class="screenshot-thumb">
+                    <img src="gadgets1.png" alt="Gym Membership Form">
+                </a>
+                <a href="gadgetts2.png" data-lightbox="gym" data-title="Class Schedule" class="screenshot-thumb">
+                    <img src="gadgetts2.png" alt="Gym Class Schedule">
+                </a>
+                <!-- Add more screenshots as needed -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Service Provider Website -->
+
+    <section class="project-section" id="gym">
+        <div class="project-card">
+            <div class="project-title"><i class="bi bi-briefcase-fill me-2 "></i>Insurance Service Provider Website</div>
+            <div class="project-desc">
+               A professional insurance service provider website with a polished landing page, detailed policy descriptions, client testimonials, and easy-to-use contact forms. Built for trust, clear communication, and optimized to convert visitors into loyal policyholders.
+            </div>
+            <div class="screenshots-grid">
+                <a href="Insurance.png" data-lightbox="gym" data-title="Landing Page" class="screenshot-thumb">
+                    <img src="Insurance.png" alt="Gym Landing Page">
+                </a>
+                <a href="Insurance1.png" data-lightbox="gym" data-title="Membership Form" class="screenshot-thumb">
+                    <img src="Insurance1.png" alt="Gym Membership Form">
+                </a>
+                <a href="Insurance2.png" data-lightbox="gym" data-title="Class Schedule" class="screenshot-thumb">
+                    <img src="Insurance2.png" alt="Gym Class Schedule">
+                </a>
+                <!-- Add more screenshots as needed -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Add more project sections here as needed -->
+
+
+    <!-- FOOTER -->
+    <footer>
+  <img src="ZED'X.png" alt="ZED'X Logo">
+  <!-- <div class="footer-social">
+    <a href="https://facebook.com" target="_blank"><i class="fab fa-facebook-f"></i></a>
+    <a href="https://instagram.com" target="_blank"><i class="fab fa-instagram"></i></a>
+    <a href="https://twitter.com" target="_blank"><i class="fab fa-twitter"></i></a>
+  </div> -->
+  <p class="mt-2 mb-1">© 2025 ZED'X. All rights reserved.</p>
+</footer>
+    <!-- Lightbox2 JS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/lightbox2/2.11.4/js/lightbox.min.js"></script>
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Lightbox2 is auto-initialized. No extra JS needed for basic functionality.
+    </script>
+</body>
+</html>
